@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life CoS | Your Life, Managed Like a Business.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #161616;
+            --accent: #A78BFA;
+            --accent-hover: #7C3AED;
+            --text-primary: #f5f5f5;
+            --text-secondary: #999;
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Layout Helpers */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        h1 { font-size: 3.5rem; letter-spacing: -0.02em; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 60px; }
+        p { color: var(--text-secondary); }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 16px 32px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(167, 139, 250, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 160px 0 100px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, rgba(10, 10, 10, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero h1 { margin-bottom: 16px; }
+        .hero p { font-size: 1.25rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: rgba(167, 139, 250, 0.3);
+        }
+
+        .card h3 { font-size: 1.5rem; margin-bottom: 16px; }
+
+        /* Cabinet Solution */
+        .cabinet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .member-card {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .member-card:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+        }
+
+        .emoji { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+        .member-name { font-weight: 700; display: block; font-size: 1.1rem; }
+        .member-role { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-item h3 { margin-bottom: 12px; }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: var(--surface);
+            padding: 48px 40px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 40px rgba(167, 139, 250, 0.1);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-transform: uppercase;
+        }
+
+        .price { font-size: 3rem; font-weight: 800; margin: 24px 0; }
+        .price span { font-size: 1rem; color: var(--text-secondary); }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 100%);
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .waitlist-form {
+            display: flex;
+            max-width: 500px;
+            margin: 40px auto 0;
+            gap: 12px;
+        }
+
+        .waitlist-form input {
+            flex: 1;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            color: #fff;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .waitlist-form input:focus {
+            border-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .pricing-grid { gap: 40px; }
+            .price-card.featured { transform: scale(1); }
+            .waitlist-form { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero container">
+        <div class="fade-in">
+            <h1 class="gradient-text">Life is tabs.</h1>
+            <p>You're a business. Run it like one. Get the executive support you deserve, powered by the BLACKBOX cabinet.</p>
+            <a href="#waitlist" class="btn">Start for Free</a>
+        </div>
+    </section>
+
+    <section id="problem" class="container">
+        <div class="fade-in">
+            <h2>"You have 8 apps. None talk to each other."</h2>
+            <div class="problem-grid">
+                <div class="card">
+                    <h3>Scattered Context</h3>
+                    <p>Your tasks are in one app, your calendar in another, and your goals in a forgotten notebook. You're bleeding efficiency through context switching.</p>
+                </div>
+                <div class="card">
+                    <h3>Decision Fatigue</h3>
+                    <p>Smart people burn out because they're managing the architecture of their life instead of living it. You're the CEO, but you're doing intern work.</p>
+                </div>
+                <div class="card">
+                    <h3>Zero Persistence</h3>
+                    <p>Lessons learned on Monday are forgotten by Friday. Your life has no "OS" to store the logic of how you work best.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" class="container">
+        <div class="fade-in">
+            <h2>One cabinet. Eight advisors.</h2>
+            <div class="cabinet-grid">
+                <div class="member-card">
+                    <span class="emoji">☀️</span>
+                    <span class="member-name">Consuela</span>
+                    <span class="member-role">Executive Assistant</span>
+                </div>
+                <div class="member-card">
+                    <span class="emoji">♟️</span>
+                    <span class="member-name">Cornelius</span>
+                    <span class="member-role">Chief of Staff</span>
+                </div>
+                <div class="member-card">
+                    <span class="emoji">💻</span>
+                    <span class="member-name">Carlos</span>
+                    <span class="member-role">Lead Engineer</span>
+                </div>
+                <div class="member-card">
+                    <span class="emoji">🔧</span>
+                    <span class="member-name">Crawford</span>
+                    <span class="member-role">Junior Engineer</span>
+                </div>
+                <div class="member-card">
+                    <span class="emoji">📊</span>
+                    <span class="member-name">Catalina</span>
+                    <span class="member-role">Accountant</span>
+                </div>
+                <div class="member-card">
+                    <span class="emoji">🏛️</span>
+                    <span class="member-name">Cesar</span>
+                    <span class="member-role">Architect</span>
+                </div>
+                <div class="member-card">
+                    <span class="emoji">💪</span>
+                    <span class="member-name">Cassius</span>
+                    <span class="member-role">Trainer</span>
+                </div>
+                <div class="member-card">
+                    <span class="emoji">📣</span>
+                    <span class="member-name">Carmen</span>
+                    <span class="member-role">Marketing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="container">
+        <div class="fade-in">
+            <h2>Built for the Smart & Inconsistent.</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>Voice-First</h3>
+                    <p>Talk to your cabinet while driving, walking, or working. No friction, just flow. Use the Consuela voice protocol for hands-free governance.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Always Connected</h3>
+                    <p>Your advisors sync across your workspace, calendar, and communications. If something happens in your business, the cabinet knows.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Actually Knows You</h3>
+                    <p>Life CoS maintains long-term persistence. It remembers your preferences, your patterns, and your ex-wife's birthday.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="container">
+        <div class="fade-in">
+            <h2>Choose your level of support.</h2>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Dashboard</h3>
+                    <div class="price">$29<span>/mo</span></div>
+                    <p>The OS foundation. Manage your tasks and context in one dark-mode surface.</p>
+                </div>
+                <div class="price-card featured">
+                    <div class="badge">Most Popular</div>
+                    <h3>Smart</h3>
+                    <div class="price">$99<span>/mo</span></div>
+                    <p>Adds proactive alerts and deep integration with your existing tool stack.</p>
+                </div>
+                <div class="price-card">
+                    <h3>Voice</h3>
+                    <div class="price">$249<span>/mo</span></div>
+                    <p>Full ElevenLabs voice integration and 24/7 priority cabinet access.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="waitlist" class="cta-section container">
+        <div class="fade-in">
+            <h2>Ready to run your life like a business?</h2>
+            <p>Join the private waitlist for Life CoS early access.</p>
+            <form class="waitlist-form" onsubmit="event.preventDefault(); alert('Success! You are on the list.');">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn">Join Waitlist</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="container">
+        <p>Life CoS by BLKBX Holdings &copy; 2026</p>
+    </footer>
+
+    <script>
+        // Simple Intersection Observer for Fade-in
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
